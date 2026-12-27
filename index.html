@@ -902,6 +902,19 @@ h2,#projects>h2,#log>h2{font-size:clamp(30px,4vw,54px)!important;line-height:1}
 .zimg.ph{border:0!important;background-color:#0b0b0b!important;background-size:cover;background-position:center;background-repeat:no-repeat}
 .zimg.zn.ph{aspect-ratio:16/10}
 .zimg.ph.shot{aspect-ratio:21/9!important}
+#django>.tag{display:none!important}
+#django::before{content:"what I build with"}
+#django>h2::after{display:block!important;content:attr(data-sub)!important;font:400 15px var(--mono)!important;color:var(--mut);margin:14px 0 54px!important;text-transform:none;letter-spacing:0;transform:none}
+#django .btns{margin-top:34px}
+.djs{margin-top:90px}
+.djs h3{font:400 clamp(24px,3vw,38px)/1.1 var(--serif);text-transform:uppercase;margin:0 0 12px;color:var(--ink)}
+.djn{color:var(--mut);margin:0 0 34px}
+.djc{margin:0 0 26px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.djc figcaption{display:flex;justify-content:space-between;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);font:600 12px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--ink)}
+.djc figcaption span{color:var(--mut);font-weight:400}
+.djc p{margin:0;padding:16px 18px 0;color:var(--mut);font-size:15px}
+.djc pre{margin:0;padding:14px 18px 20px;overflow-x:auto;font:13px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--ink);-webkit-text-size-adjust:100%}
+.djc code{font:inherit}
 </style>
 </head>
 <body>
@@ -912,7 +925,7 @@ h2,#projects>h2,#log>h2{font-size:clamp(30px,4vw,54px)!important;line-height:1}
 <a class="brand" href="#top">Abhishek Reddy Mudiyala</a>
 <button class="mode" id="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
 <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span>Studio</span></button>
-<div class="mpanel" id="menuPanel" hidden><a href="#about">About</a><a href="#log">Experience</a><a href="#results">Achievements</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<div class="mpanel" id="menuPanel" hidden><a href="#about">About</a><a href="#log">Experience</a><a href="#django">Django</a><a href="#results">Achievements</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 <button class="theme" id="t" hidden aria-hidden="true" tabindex="-1"></button>
 </div></nav>
 
@@ -955,6 +968,61 @@ h2,#projects>h2,#log>h2{font-size:clamp(30px,4vw,54px)!important;line-height:1}
 </div>
 </section>
 
+</div>
+
+<div class="wrap">
+<section id="django">
+<div class="tag rv">// django</div>
+<h2 class="rv" data-sub="TechBirds &middot; May 2023 &ndash; May 2024">Django<i>_</i></h2>
+<div class="sk">
+<div class="srow rv"><div class="sl2">web applications</div><p>Developed and maintained Python and Django web applications, adding features from functional requirements.</p></div>
+<div class="srow rv"><div class="sl2">rest apis</div><p>Implemented REST API endpoints from functional requirements.</p></div>
+<div class="srow rv"><div class="sl2">postgresql</div><p>Supported database operations and SQL queries, validating data and tracing inconsistencies between components.</p></div>
+<div class="srow rv"><div class="sl2">testing &amp; release</div><p>Debugged defects, ran functional tests, and worked on integration and releases with Git.</p></div>
+<div class="srow rv"><div class="sl2">handover</div><p>Kept technical documentation for troubleshooting, maintenance and handovers.</p></div>
+</div>
+<div class="btns rv"><a class="btn ghost" href="#techbirds">See the TechBirds role &rarr;</a></div>
+<div class="djs"><h3 class="rv">Django in code</h3><p class="djn rv">A small to-do API, written as an example. It is not code from an employer.</p>
+<figure class="djc rv"><figcaption><b>models.py</b><span>example</span></figcaption><p>The data: one table for tasks.</p><pre tabindex="0" aria-label="Example code: models.py"><code>from django.db import models
+
+
+class Task(models.Model):
+    title = models.CharField(max_length=120)
+    done = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created"]
+
+    def __str__(self):
+        return self.title</code></pre></figure>
+<figure class="djc rv"><figcaption><b>views.py</b><span>example</span></figcaption><p>The API: returns unfinished tasks as JSON.</p><pre tabindex="0" aria-label="Example code: views.py"><code>from django.http import JsonResponse
+from django.views.decorators.http import require_GET
+
+from .models import Task
+
+
+@require_GET
+def open_tasks(request):
+    tasks = Task.objects.filter(done=False)
+    data = list(tasks.values("id", "title"))
+    return JsonResponse({"count": len(data), "tasks": data})</code></pre></figure>
+<figure class="djc rv"><figcaption><b>tests.py</b><span>example</span></figcaption><p>The check: finished tasks stay hidden.</p><pre tabindex="0" aria-label="Example code: tests.py"><code>from django.test import TestCase
+
+from .models import Task
+
+
+class OpenTasksTests(TestCase):
+    def test_hides_finished_tasks(self):
+        Task.objects.create(title="Write docs")
+        Task.objects.create(title="Ship it", done=True)
+
+        data = self.client.get("/api/tasks/").json()
+
+        self.assertEqual(data["count"], 1)
+        self.assertEqual(data["tasks"][0]["title"], "Write docs")</code></pre></figure>
+</div>
+</section>
 </div>
 
 <div class="wrap">
